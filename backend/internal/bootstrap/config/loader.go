@@ -7,6 +7,7 @@ package config
 
 import (
 	"fmt"
+	"os"
 	"strings"
 
 	"github.com/joho/godotenv"
@@ -42,6 +43,8 @@ func loadConfig() (*Config, error) {
 	v.BindEnv("database.password", "DB_PASSWORD")
 	v.BindEnv("http.port", "PORT")
 	v.BindEnv("http.auth.apiKeys", "CLOUDPILOT_API_KEYS")
+	v.BindEnv("http.cors.allowedOrigins", "CLOUDPILOT_HTTP_CORS_ALLOWED_ORIGINS")
+	v.BindEnv("http.cors.allowedOrigins", "CLOUDPILOT_HTTP_CORS_ALLOWEDORIGINS")
 
 	// Read config file (optional)
 	if err := v.ReadInConfig(); err != nil {
@@ -55,8 +58,43 @@ func loadConfig() (*Config, error) {
 	if err := v.Unmarshal(cfg); err != nil {
 		return nil, fmt.Errorf("unable to unmarshal config: %w", err)
 	}
+	applyEnvListOverrides(cfg)
 
 	return cfg, nil
+}
+
+func applyEnvListOverrides(cfg *Config) {
+	if value := strings.TrimSpace(firstNonEmptyEnv("CLOUDPILOT_HTTP_CORS_ALLOWED_ORIGINS", "CLOUDPILOT_HTTP_CORS_ALLOWEDORIGINS")); value != "" {
+		cfg.HTTP.CORS.AllowedOrigins = splitCSV(value)
+	}
+	if value := strings.TrimSpace(firstNonEmptyEnv("CLOUDPILOT_API_KEYS")); value != "" {
+		cfg.HTTP.Auth.APIKeys = splitCSV(value)
+	}
+}
+
+func firstNonEmptyEnv(keys ...string) string {
+	for _, key := range keys {
+		if value := strings.TrimSpace(getenv(key)); value != "" {
+			return value
+		}
+	}
+	return ""
+}
+
+var getenv = func(key string) string {
+	return strings.TrimSpace(os.Getenv(key))
+}
+
+func splitCSV(value string) []string {
+	parts := strings.Split(value, ",")
+	result := make([]string, 0, len(parts))
+	for _, part := range parts {
+		part = strings.TrimSpace(part)
+		if part != "" {
+			result = append(result, part)
+		}
+	}
+	return result
 }
 
 func setDefaults(v *viper.Viper) {
