@@ -1,0 +1,114 @@
+features:
+  aiEnabled: true
+  autoRemediation: false
+  githubIntegration: false
+  awsIntegration: false
+  kubernetesEnabled: false
+
+adapters:
+  demo:
+    enabled: true
+  kubernetes:
+    enabled: false
+  observability:
+    enabled: false
+  gitops:
+    enabled: false
+
+persistence:
+  provider: "memory"
+
+app:
+  name: "cloudpilot"
+  environment: "dev"
+  version: 0.1.0
+
+http:
+  host: "0.0.0.0"
+  port: 80
+  cors:
+    enabled: true
+    allowedOrigins:
+      - http://localhost:3000
+      - http://127.0.0.1:3000
+    allowedMethods:
+      - GET
+      - POST
+      - PUT
+      - PATCH
+      - DELETE
+      - OPTIONS
+    allowedHeaders:
+      - Authorization
+      - Content-Type
+      - X-Request-ID
+      - X-Actor
+    exposedHeaders:
+      - X-Request-ID
+    allowCredentials: false
+    maxAgeSeconds: 600
+  auth:
+    enabled: false
+    apiKeys: []
+    headerName: Authorization
+    principalHeader: X-Actor
+
+log:
+  level: "info"
+  format: "json"
+
+database:
+  url: ""
+  host: "localhost"
+  port: 5432
+  user: "postgres"
+  password: "postgres"
+  name: "cloudpilot"
+  sslmode: "disable"
+  maxOpenConns: 10
+  maxIdleConns: 5
+
+kubernetes:
+  kubectlBinary: kubectl
+  kubeConfigPath: "~/.kube/config"
+  context: ""
+  namespace: "default"
+
+observability:
+  metrics:
+    baseURL: ""
+  logs:
+    baseURL: ""
+    limit: 100
+
+gitops:
+  repoPath: ""
+  lookback: 24h
+  pathHints:
+    - k8s
+    - manifests
+    - helm
+    - charts
+    - deploy
+  maxCommits: 20
+  gitBinary: git
+  includeDiffStat: true
+
+aws:
+  region: "ap-south-1"
+  profile: "default"
+
+ai:
+  provider: "ollama"
+
+openai:
+  baseURL: "https://api.openai.com/v1"
+  model: "gpt-5"
+  timeoutSeconds: 45
+  maxOutputTokens: 2200
+
+ollama:
+  baseURL: "http://localhost:11434"
+  model: "llama3.1:8b"
+  timeoutSeconds: 90
+  maxOutputTokens: 2200

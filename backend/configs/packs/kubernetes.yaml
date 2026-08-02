@@ -1,0 +1,18 @@
+id: kubernetes
+name: Kubernetes Workload Pack
+version: 1.0.0
+description: Collects workload health, rollout, event, and pod-readiness evidence.
+symptoms:
+  - rollout_regression
+  - pod_not_ready
+  - crash_loop
+required_tools:
+  - kubernetes.read
+capabilities:
+  - collect_evidence
+  - verify_recovery
+workflow:
+  - collect_kubernetes_state
+  - inspect_rollout
+  - inspect_events
+public_safe: true

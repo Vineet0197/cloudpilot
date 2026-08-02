@@ -1,0 +1,3 @@
+./pack_registry.go
+./service_catalog.go
+./tool_registry.go

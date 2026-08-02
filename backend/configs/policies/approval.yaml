@@ -1,0 +1,19 @@
+id: default-approval
+name: Default Approval Policy
+rules:
+  - id: deny-high-risk
+    name: Deny high-risk actions
+    blocked_risks:
+      - high
+    reason: High-risk actions must be handled by a human operator.
+  - id: require-production-approval
+    name: Require approval for production-like environments
+    environments:
+      - prod
+      - demo-us
+      - internal-example
+    action_types:
+      - gitops_patch
+      - kubernetes
+    require_approval: true
+    reason: Mutating operational actions require explicit approval.

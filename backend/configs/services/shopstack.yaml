@@ -1,0 +1,16 @@
+id: checkout-api
+name: Checkout API
+environment: demo-us
+namespace: shopstack
+selectors:
+  app: checkout-api
+pack_ids:
+  - kubernetes
+  - observability
+  - gitops
+signals:
+  error_rate: rate(http_requests_total{service="checkout-api",status=~"5.."}[5m])
+  logs: '{service="checkout-api"} |= "error"'
+metadata:
+  owner: public-demo
+  tier: demo

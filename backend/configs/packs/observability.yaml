@@ -1,0 +1,19 @@
+id: observability
+name: Observability Pack
+version: 1.0.0
+description: Collects metric and log evidence from configured observability signals.
+symptoms:
+  - error_rate_spike
+  - latency_spike
+  - log_error_pattern
+required_tools:
+  - metrics.query
+  - logs.query
+capabilities:
+  - collect_evidence
+  - rank_signal_strength
+workflow:
+  - query_metrics
+  - query_logs
+  - summarize_signal_window
+public_safe: true

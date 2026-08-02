@@ -1,0 +1,6 @@
+./etcdserver.pb.go
+./raft_internal.pb.go
+./raft_internal_stringer.go
+./rpc.pb.go
+./rpc_grpc.pb.go
+./util.go

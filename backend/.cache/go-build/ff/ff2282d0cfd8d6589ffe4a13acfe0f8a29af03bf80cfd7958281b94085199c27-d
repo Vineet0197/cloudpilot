@@ -1,0 +1,3 @@
+./deprecated.go
+./extension.go
+./kv.pb.go

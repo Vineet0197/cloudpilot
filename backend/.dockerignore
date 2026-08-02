@@ -1,0 +1,11 @@
+.cache
+.env
+.git
+.gitignore
+bin
+coverage.out
+dist
+tmp
+*.log
+*.test
+README.md

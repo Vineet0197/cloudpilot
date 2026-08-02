@@ -1,0 +1,17 @@
+id: gitops
+name: GitOps Change Pack
+version: 1.0.0
+description: Collects recent desired-state changes and proposes controlled GitOps patches.
+symptoms:
+  - recent_rollout
+  - config_regression
+required_tools:
+  - gitops.diff
+capabilities:
+  - collect_evidence
+  - propose_remediation
+workflow:
+  - inspect_recent_changes
+  - compare_desired_and_live_state
+  - propose_gitops_patch
+public_safe: true

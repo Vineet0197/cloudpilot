@@ -1,0 +1,55 @@
+<mxfile host="app.diagrams.net" modified="2026-08-01T00:00:00.000Z" agent="CloudPilot Docs" version="24.7.17">
+  <diagram id="backend-hexagonal" name="Backend Hexagonal">
+    <mxGraphModel dx="1200" dy="800" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1100" pageHeight="850" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="transport" value="Transport&#xa;HTTP / Middleware / DTOs" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E0F2FE;strokeColor=#0284C7;" vertex="1" parent="1">
+          <mxGeometry x="80" y="120" width="230" height="80" as="geometry"/>
+        </mxCell>
+        <mxCell id="inbound" value="Inbound Ports" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#667085;" vertex="1" parent="1">
+          <mxGeometry x="380" y="130" width="160" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="application" value="Application Use Cases" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ECFDF3;strokeColor=#16A34A;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="620" y="120" width="220" height="80" as="geometry"/>
+        </mxCell>
+        <mxCell id="domain" value="Domain Models&#xa;Incident / Investigation / Remediation / Policy" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FEF3C7;strokeColor=#D97706;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="620" y="300" width="260" height="90" as="geometry"/>
+        </mxCell>
+        <mxCell id="outbound" value="Outbound Ports" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#667085;" vertex="1" parent="1">
+          <mxGeometry x="380" y="480" width="160" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="adapters" value="Adapters&#xa;Memory / Registry / Kubernetes / Observability / GitOps / Demo" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F8FAFC;strokeColor=#475569;" vertex="1" parent="1">
+          <mxGeometry x="80" y="450" width="250" height="100" as="geometry"/>
+        </mxCell>
+        <mxCell id="bootstrap" value="Bootstrap / DI&#xa;Composition Root" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F5F3FF;strokeColor=#7C3AED;" vertex="1" parent="1">
+          <mxGeometry x="420" y="650" width="230" height="70" as="geometry"/>
+        </mxCell>
+        <mxCell id="e1" edge="1" parent="1" source="transport" target="inbound" style="endArrow=block;html=1;">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e2" edge="1" parent="1" source="inbound" target="application" style="endArrow=block;html=1;">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e3" edge="1" parent="1" source="application" target="domain" style="endArrow=block;html=1;">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e4" edge="1" parent="1" source="application" target="outbound" style="endArrow=block;html=1;">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e5" edge="1" parent="1" source="outbound" target="adapters" style="endArrow=block;html=1;">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e6" edge="1" parent="1" source="bootstrap" target="transport" style="endArrow=block;html=1;dashed=1;">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e7" edge="1" parent="1" source="bootstrap" target="application" style="endArrow=block;html=1;dashed=1;">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e8" edge="1" parent="1" source="bootstrap" target="adapters" style="endArrow=block;html=1;dashed=1;">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

@@ -1,0 +1,6 @@
+./common.go
+./loader.go
+./pack_registry.go
+./policy_repository.go
+./service_catalog.go
+./registry_test.go

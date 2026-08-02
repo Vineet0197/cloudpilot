@@ -1,0 +1,16 @@
+# test log
+stat ../../configs/services
+stat ../../configs/services
+open ../../configs/services
+open ../../configs/services/ra-vpn.example.yaml
+open ../../configs/services/shopstack.yaml
+stat ../../configs/packs
+stat ../../configs/packs
+open ../../configs/packs
+open ../../configs/packs/gitops.yaml
+open ../../configs/packs/kubernetes.yaml
+open ../../configs/packs/observability.yaml
+stat ../../configs/policies
+stat ../../configs/policies
+open ../../configs/policies
+open ../../configs/policies/approval.yaml

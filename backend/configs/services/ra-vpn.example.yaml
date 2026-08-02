@@ -1,0 +1,15 @@
+id: remote-access-vpn-example
+name: Remote Access VPN Example
+environment: internal-example
+namespace: example-namespace
+selectors:
+  app: vpn-control-plane
+pack_ids:
+  - kubernetes
+  - observability
+signals:
+  error_rate: replace-with-internal-query
+  logs: replace-with-internal-log-query
+metadata:
+  owner: internal-example
+  classification: placeholder
